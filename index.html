@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#741914">
+  <meta name="description" content="A little scrapbook of birthday wishes, love and memories.">
+  <title>For Sahil • A Birthday & Love Story</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="intro-flower" aria-hidden="true">✿</div>
+      <p class="eyebrow">A LITTLE SOMETHING MADE WITH LOVE</p>
+      <h1 id="introTitle">A Story of Love and Memories</h1>
+      <p class="intro-copy">A little walk through the memories, leading to one big celebration. Happy Birthday, Sahil!</p>
+      <button class="primary intro-open" id="openStoryBtn" type="button">Unfold your surprise <span>♡</span></button>
+      <p class="intro-foot">Best experienced with sound on</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Sahil birthday story">♥ <span>For Sahil</span></a>
+    <div class="top-actions">
+      <button id="editBtn" class="small-btn" type="button">✎ Personalize</button>
+      <button id="musicBtn" class="small-btn" type="button" aria-pressed="false">♫ Music off</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="viewer" aria-label="Birthday and love story scrapbook">
+      <button class="arrow prev" id="prevBtn" aria-label="Previous page">‹</button>
+      <div class="page-wrap" id="pageWrap">
+        <img id="pageImage" class="page-image" src="assets/pages/01-birthday-cover.jpg" alt="Scrapbook page">
+        <div id="nameRibbon" class="name-ribbon">A little celebration for <strong>Sahil</strong> ♥</div>
+        <div id="personalNote" class="personal-note" hidden></div>
+        <button id="cakeBtn" class="page-surprise cake-surprise" type="button" hidden>Make a birthday wish ✨</button>
+        <button id="secretBtn" class="page-surprise secret-surprise" type="button" hidden>Open your little letter ♡</button>
+      </div>
+      <button class="arrow next" id="nextBtn" aria-label="Next page">›</button>
+    </section>
+
+    <section class="page-meta">
+      <div>
+        <p id="sectionName" class="eyebrow">BIRTHDAY</p>
+        <h1 id="pageTitle">A Birthday Made for Sahil</h1>
+        <p id="pageSubtitle" class="page-subtitle">A little celebration made especially for you, Sahil.</p>
+      </div>
+      <div class="counter"><span id="pageNumber">01</span><span class="slash">/</span><span id="pageTotal">23</span></div>
+    </section>
+
+    <nav class="controls" aria-label="Page navigation">
+      <button id="firstBtn" type="button">First page</button>
+      <div class="progress"><span id="progressFill"></span></div>
+      <button id="lastBtn" type="button">Last page</button>
+    </nav>
+    <p class="hint">Use ← → to turn pages. Music changes with each page after you switch it on.</p>
+  </main>
+
+  <audio id="audioA" preload="none"></audio>
+  <audio id="audioB" preload="none"></audio>
+
+  <dialog id="editor" class="editor">
+    <form method="dialog" id="editorForm">
+      <div class="editor-head">
+        <div><p class="eyebrow">MAKE IT YOURS</p><h2>Personalize this page</h2></div>
+        <button class="close-btn" value="cancel" aria-label="Close">×</button>
+      </div>
+      <label for="customTitle">Your page heading</label>
+      <input id="customTitle" maxlength="80" placeholder="Add a personal heading">
+      <label for="customMessage">Your personal message</label>
+      <textarea id="customMessage" rows="5" maxlength="500" placeholder="Write a memory, birthday wish or little note…"></textarea>
+      <p class="editor-tip">Your changes are saved in this browser on this device. The original Canva artwork stays unchanged.</p>
+      <div class="editor-actions">
+        <button type="button" id="clearBtn" class="secondary">Clear this page</button>
+        <button type="button" id="saveBtn" class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="wishDialog" class="letter-dialog">
+    <div class="letter-paper wish-paper">
+      <button class="close-btn" id="closeWish" aria-label="Close">×</button>
+      <div class="letter-ornament">✧ ✿ ✧</div>
+      <p class="eyebrow">CLOSE YOUR EYES AND MAKE A WISH</p>
+      <h2>Happy Birthday, Sahil!</h2>
+      <div class="cake-emoji" id="cakeEmoji" aria-label="Birthday cake with candles">🎂</div>
+      <p id="wishText">Take a deep breath, make a wish, and tap the cake to blow out the candles.</p>
+      <button id="blowBtn" class="primary" type="button">Blow the candles ✨</button>
+    </div>
+  </dialog>
+
+  <dialog id="secretDialog" class="letter-dialog">
+    <div class="letter-paper">
+      <button class="close-btn" id="closeSecret" aria-label="Close">×</button>
+      <div class="letter-ornament">♡</div>
+      <p class="eyebrow">A NOTE FROM THE HEART</p>
+      <h2>One last thing, Sahil…</h2>
+      <p id="secretLetterText">If these pages could hold every laugh, every little moment and every wish, they still wouldn't be enough. I hope this year brings you gentle days, brave dreams, unexpected happiness and countless reasons to smile. Thank you for being you. Here's to more memories, more stories and all the beautiful chapters still waiting for you.</p>
+      <p class="letter-signoff">With love, always ♡</p>
+    </div>
+  </dialog>
+
+  <script src="js/pages.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
